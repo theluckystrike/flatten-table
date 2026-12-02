@@ -104,10 +104,6 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 3. Select the view menu in the base toolbar and add a view of the type "Flatten table".
 4. Open the view options. In "List property", pick `milestones`.
 
-A property that holds one value, not a list, gives one row. A note where the property is missing or empty gives no row. Turn on "Keep notes without items" to show an empty row for such a note.
-
-A wikilink in a property, such as `owner: "[[Ana]]"`, shows as a link.
-
 ## Pro
 
 The free version flattens the lists of up to 50 notes that have items. When more notes have items, the table says how many it left out.
@@ -146,9 +142,16 @@ The plugin settings tab has the Pro section and one setting. "Live update delay"
 
 No. It only reads the properties of your notes. Export creates a new file and does not touch the sources.
 
-### How is this different from Dataview?
+## NoteMods Pro
 
-Dataview has `FLATTEN` in its query language, and it does not need Bases. Flatten Table works inside Bases: you get the base filters, the view menu and embeds, and you write no query. The request for this in Bases is forum topic 105425, "Bases: a DV FLATTEN solution to allow 1 file multi-entry".
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
+
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
+
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
