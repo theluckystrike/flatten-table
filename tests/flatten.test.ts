@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flatten, itemCells, itemsOf, parseNumber, readPath, scalarText, toCsv, toMarkdown } from '../src/flatten';
+import { flatten, itemCells, itemsOf, normName, noteName, parseNumber, readPath, scalarText, toCsv, toMarkdown } from '../src/flatten';
 import { propertyName } from '../src/view';
 import { GROWTH_LIMIT, growth } from './growth';
 
@@ -43,6 +43,19 @@ describe('helpers', () => {
 		expect(propertyName('note.milestones')).toBe('milestones');
 		expect(propertyName(' roles ')).toBe('roles');
 		expect(propertyName(5)).toBe('');
+	});
+
+	it('handles Windows paths, empty paths, UTF-8 BOM, non-finite numbers, and CR/CRLF export', () => {
+		expect(noteName('Projects\\Q1\\Alpha.md')).toBe('Alpha');
+		expect(noteName('Projects/Sub/')).toBe('Sub');
+		expect(noteName('')).toBe('');
+		expect(normName('\uFEFF Owner ')).toBe('owner');
+		expect(parseNumber('\uFEFF$1,250.50')).toBe(1250.5);
+		expect(scalarText(Number.NaN)).toBe('');
+		expect(scalarText(Number.POSITIVE_INFINITY)).toBe('');
+		expect(scalarText(new Date('invalid'))).toBe('');
+		const r = flatten([{ path: 'Projects\\Q1\\Alpha.md', frontmatter: { x: [{ t: 'a\r\nb\rc' }] } }], { property: 'x' });
+		expect(toMarkdown(r)).toBe('| Source | t |\n| --- | --- |\n| [[Projects/Q1/Alpha\\|Alpha]] | a b c |\n');
 	});
 });
 

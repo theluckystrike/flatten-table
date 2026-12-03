@@ -50,6 +50,9 @@ export default class FlattenTablePlugin extends Plugin {
 
 	onunload(): void {
 		resetPro();
+		this.views.clear();
+		this.pro = null;
+		this.settingTab = null;
 	}
 
 	/**
@@ -106,7 +109,8 @@ export default class FlattenTablePlugin extends Plugin {
 		const r = view.last;
 		if (!r) return null;
 		const stamp = timeStamp(new Date());
-		const title = `${(view.config.name || 'Flatten table').replace(/[\\/:*?"<>|#^[\]]/g, ' ').trim()} ${stamp}`;
+		const rawName = (view.config.name || '').replace(/[\\/:*?"<>|#^[\]]/g, ' ').replace(/\s+/g, ' ').trim() || 'Flatten table';
+		const title = `${rawName} ${stamp}`;
 		const ext = kind === 'markdown' ? 'md' : 'csv';
 		const body = kind === 'markdown' ? `# ${title}\n\n${r.rows.length} rows from ${r.sources} notes.\n\n${toMarkdown(r, view.lastShowSource)}` : toCsv(r, view.lastShowSource);
 		const folder = this.app.fileManager.getNewFileParent('');
@@ -123,5 +127,6 @@ export default class FlattenTablePlugin extends Plugin {
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 /** Local time as YYYY-MM-DD HHmm. Plain Date, so the code does not depend on the moment types. */
 export function timeStamp(d: Date): string {
-	return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}${pad2(d.getMinutes())}`;
+	const valid = Number.isNaN(d.getTime()) ? new Date() : d;
+	return `${valid.getFullYear()}-${pad2(valid.getMonth() + 1)}-${pad2(valid.getDate())} ${pad2(valid.getHours())}${pad2(valid.getMinutes())}`;
 }

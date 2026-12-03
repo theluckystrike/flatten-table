@@ -64,6 +64,8 @@ export class FlattenView extends BasesView implements HoverParent {
 		this.plugin.views.delete(this);
 		if (this.timer !== null) window.clearTimeout(this.timer);
 		this.timer = null;
+		this.paths.clear();
+		this.proHintLead = null;
 	}
 
 	onDataUpdated(): void {

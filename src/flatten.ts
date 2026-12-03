@@ -67,12 +67,14 @@ const MAX_DEPTH = 4;
 
 /** Lower case, trimmed: the key used to match column names. */
 export function normName(text: string): string {
-	return text.trim().toLowerCase();
+	return String(text ?? '').replace(/^\uFEFF/, '').trim().toLowerCase();
 }
 
 /** File name of a note without folder and extension. */
 export function noteName(path: string): string {
-	const base = path.slice(path.lastIndexOf('/') + 1);
+	const normalized = String(path ?? '').replace(/\\/g, '/').replace(/\/+$/, '');
+	if (!normalized) return '';
+	const base = normalized.slice(normalized.lastIndexOf('/') + 1);
 	return base.replace(/\.md$/i, '');
 }
 
@@ -106,7 +108,8 @@ export function readPath(fm: Record<string, unknown> | null | undefined, path: s
 export function scalarText(v: unknown): string {
 	if (v === null || v === undefined) return '';
 	if (typeof v === 'string') return v;
-	if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'bigint') return String(v);
+	if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '';
+	if (typeof v === 'boolean' || typeof v === 'bigint') return String(v);
 	if (v instanceof Date) return Number.isNaN(v.getTime()) ? '' : v.toISOString().slice(0, 10);
 	if (Array.isArray(v)) return v.map((x) => (isObject(x) || Array.isArray(x) ? JSON.stringify(x) : scalarText(x))).join(', ');
 	return JSON.stringify(v);
@@ -177,7 +180,7 @@ export function cellOf(row: Row, columns: string[], column: string): string | nu
 
 /** A number from a cell: "1,200.50", "$12", "12 %" and "-3" count. Other text gives null. */
 export function parseNumber(cell: string): number | null {
-	let s = cell.replace(/[\s\u00a0]/g, '').replace(/\u2212/g, '-');
+	let s = String(cell ?? '').replace(/[\s\u00a0\uFEFF]/g, '').replace(/\u2212/g, '-');
 	if (!s) return null;
 	s = s.replace(/^([+-]?)[$€£¥₹]/u, '$1').replace(/[$€£¥₹%]$/u, '');
 	if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
@@ -338,7 +341,7 @@ export function flatten(notes: SourceNote[], options: FlattenOptions): Flat {
 
 /** Escapes a cell for a Markdown table: pipes become \| and line breaks become spaces. */
 function mdCell(text: string): string {
-	return text.replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
+	return text.replace(/\r\n|\r|\n/g, ' ').replace(/\|/g, '\\|');
 }
 
 /** The flat table as a Markdown table. The Source column holds [[path|name]] links. */
@@ -346,7 +349,10 @@ export function toMarkdown(r: Flat, withSource = true): string {
 	const head = withSource ? [SOURCE_COLUMN, ...r.columns] : [...r.columns];
 	const line = (cells: string[]) => `| ${cells.map(mdCell).join(' | ')} |`;
 	const out = [line(head), `| ${head.map(() => '---').join(' | ')} |`];
-	for (const row of r.rows) out.push(line(withSource ? [`[[${row.source.replace(/\.md$/i, '')}|${noteName(row.source)}]]`, ...row.cells] : row.cells));
+	for (const row of r.rows) {
+		const normalizedSource = row.source.replace(/\\/g, '/').replace(/\.md$/i, '');
+		out.push(line(withSource ? [`[[${normalizedSource}|${noteName(row.source)}]]`, ...row.cells] : row.cells));
+	}
 	return out.join('\n') + '\n';
 }
 

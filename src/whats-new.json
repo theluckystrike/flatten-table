@@ -1,9 +1,9 @@
 {
 	"id": "flatten-table",
 	"name": "Flatten Table",
-	"version": "1.2.8",
+	"version": "1.2.9",
 	"changes": [
-		"The Pro notice of Flatten Table now says that one payment turns on Pro in every NoteMods plugin."
+		"Hardened Windows path handling, UTF-8 BOM stripping, non-finite number guards, CR/CRLF Markdown export, and plugin unload cleanup."
 	],
 	"tip": "Hold Shift and click column headers to sort by several columns at once.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Flatten Table is one of over 100 small plugins that I make. Thank you for trusting it with your tables.",

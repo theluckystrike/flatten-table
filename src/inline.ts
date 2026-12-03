@@ -31,6 +31,7 @@ const START = /[`![*_~=#]/;
 
 /** Splits a cell into tokens. Plain text between tokens is merged into one text token. */
 export function tokenize(cell: string): Token[] {
+	if (!cell) return [];
 	const out: Token[] = [];
 	const push = (t: string) => {
 		const last = out[out.length - 1];

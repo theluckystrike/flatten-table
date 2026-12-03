@@ -41,4 +41,8 @@ describe('tokenize', () => {
 	it('unclosed markers stay text', () => {
 		expect(tokenize('**open and `tick')).toEqual([{ kind: 'text', text: '**open and `tick' }]);
 	});
+	it('empty and nullish cells return no tokens', () => {
+		expect(tokenize('')).toEqual([]);
+		expect(tokenize(undefined as unknown as string)).toEqual([]);
+	});
 });

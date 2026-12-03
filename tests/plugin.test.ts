@@ -84,4 +84,22 @@ describe('timeStamp', () => {
 		expect(timeStamp(new Date(2026, 0, 5, 7, 3))).toBe('2026-01-05 0703');
 		expect(timeStamp(new Date(2026, 11, 31, 23, 59))).toBe('2026-12-31 2359');
 	});
+
+	it('falls back to current date for invalid Date inputs', async () => {
+		const { timeStamp } = await import('../src/main');
+		expect(timeStamp(new Date('invalid'))).toMatch(/^\d{4}-\d{2}-\d{2} \d{4}$/);
+	});
+
+	it('clears plugin references cleanly on onunload', () => {
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new FlattenTablePlugin(app as never, manifest as never);
+		const m = fakeManager(true);
+		bindPro(m as never);
+		plugin.pro = m as never;
+		plugin.views.add({} as never);
+		plugin.onunload();
+		expect(plugin.pro).toBeNull();
+		expect(plugin.views.size).toBe(0);
+		expect(isPro()).toBe(false);
+	});
 });

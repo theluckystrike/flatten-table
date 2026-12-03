@@ -8,7 +8,7 @@ Flatten Table is a view for Bases. The base selects notes; Flatten Table draws r
 
 ## Quick start
 
-Write a list of objects in the properties of your notes. The Properties panel of Obsidian cannot edit such a list, so use the source mode:
+Write a list of objects in the properties of your notes. The Properties panel of Obsidian cannot edit such a list, so use the source mode.
 
 ```yaml
 ---
@@ -32,11 +32,11 @@ Create a base, or open one. Select the view menu in the base toolbar and add a v
 
 Each item of the list property that you pick in the view options becomes one row, with a Source column that links to its note. When the items are objects, each key is a column. Keys match without regard to case, so "Owner" in one note and "owner" in another note go into the same column.
 
-The core table view:
+The core table view shows one row per project note.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/flatten-table/HEAD/docs/one-row-per-note.png" alt="The core Bases table with one row per project note and the milestone list as text in one cell" width="720">
 
-The flat view gives 43 rows from 11 project notes:
+The flat view gives 43 rows from 11 project notes.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/flatten-table/HEAD/docs/flatten.png" alt="Flatten Table with one row per milestone and the columns step, owner, due, status and hours" width="720">
 
@@ -86,7 +86,7 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 
 ## Usage
 
-1. Write a list of objects in the properties of your notes. The Properties panel of Obsidian cannot edit such a list, so use the source mode:
+1. Write a list of objects in the properties of your notes. The Properties panel of Obsidian cannot edit such a list, so use the source mode.
 
     ```yaml
     milestones:
@@ -108,9 +108,9 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 
 The free version flattens the lists of up to 50 notes that have items. When more notes have items, the table says how many it left out.
 
-Pro removes this limit and adds row filters, groups and export. To get it:
+Pro removes this limit and adds row filters, groups and export. Follow these steps to turn on Pro.
 
-1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=flatten-table) with $9 a month, or $29 once.
+1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=flatten-table) ($29 once) or choose the [$9 a month tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=flatten-table).
 2. In Obsidian, open the settings of Flatten Table and select "Sign in with GitHub".
 3. The plugin copies a code and opens github.com/login/device. Paste the code there and approve.
 
@@ -144,14 +144,15 @@ No. It only reads the properties of your notes. Export creates a new file and do
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565), before the next tier moves to $49 and then $79.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) (next tier $49, then $79), or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 once (next tier $49, then $79) or $9 a month | All Pro features in this plugin and every NoteMods plugin |
 
-Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/), browse [free NoteMods tools](https://notemods.com/tools/), or use the [quick install guide](https://notemods.com/install-now/) to get started.
+
 ## Payment, account and network
 
 The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.
