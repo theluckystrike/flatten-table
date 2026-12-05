@@ -102,4 +102,33 @@ describe('timeStamp', () => {
 		expect(plugin.views.size).toBe(0);
 		expect(isPro()).toBe(false);
 	});
+
+	it('renders accessible live count status, scoped column headers, and disabled export buttons when empty', async () => {
+		const { FlattenView } = await import('../src/view');
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new FlattenTablePlugin(app as never, manifest as never);
+		bindPro(fakeManager(true) as never);
+		const container = document.createElement('div');
+		const view = new FlattenView({ app } as never, container, plugin);
+		const draw = (view as unknown as { draw(r: unknown, opts: unknown): void }).draw.bind(view);
+		draw(
+			{ rows: [], columns: ['role'], sources: 0, skippedSources: 0 },
+			{ property: 'roles', columns: [], keepEmpty: false, showSource: true, showIndex: false, sort: [], groupBy: '', filter: null, maxSources: 0 },
+		);
+		const countEl = container.querySelector('.flatten-table-count');
+		expect(countEl?.getAttribute('role')).toBe('status');
+		expect(countEl?.getAttribute('aria-live')).toBe('polite');
+		const exportBtns = Array.from(container.querySelectorAll<HTMLButtonElement>('.flatten-table-export'));
+		expect(exportBtns).toHaveLength(2);
+		expect(exportBtns.every((b) => b.disabled && b.getAttribute('type') === 'button')).toBe(true);
+
+		draw(
+			{ rows: [{ source: 'a.md', index: 1, cells: ['Lead'] }], columns: ['role'], sources: 1, skippedSources: 0 },
+			{ property: 'roles', columns: [], keepEmpty: false, showSource: true, showIndex: false, sort: [{ column: 'role', dir: 'asc' }], groupBy: '', filter: null, maxSources: 0 },
+		);
+		const ths = Array.from(container.querySelectorAll('thead th'));
+		expect(ths.every((th) => th.getAttribute('scope') === 'col')).toBe(true);
+		expect(container.querySelector('.flatten-table-sort')?.getAttribute('aria-hidden')).toBe('true');
+		expect(Array.from(container.querySelectorAll<HTMLButtonElement>('.flatten-table-export')).every((b) => !b.disabled)).toBe(true);
+	});
 });

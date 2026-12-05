@@ -160,6 +160,7 @@ export class FlattenView extends BasesView implements HoverParent {
 		bar.createSpan({
 			cls: 'flatten-table-count',
 			text: `${r.rows.length} ${r.rows.length === 1 ? 'row' : 'rows'} from ${r.sources} ${r.sources === 1 ? 'note' : 'notes'} (${opts.property})`,
+			attr: { role: 'status', 'aria-live': 'polite' },
 		});
 		if (r.skippedSources > 0) {
 			bar.createSpan({
@@ -172,7 +173,13 @@ export class FlattenView extends BasesView implements HoverParent {
 			return;
 		}
 		for (const kind of ['markdown', 'csv'] as const) {
-			const b = bar.createEl('button', { cls: 'flatten-table-export', text: kind === 'markdown' ? 'Export Markdown' : 'Export CSV' });
+			const label = kind === 'markdown' ? 'Export Markdown' : 'Export CSV';
+			const b = bar.createEl('button', {
+				cls: 'flatten-table-export',
+				text: label,
+				attr: { type: 'button', 'aria-label': `${label} for ${opts.property}` },
+			});
+			b.disabled = r.rows.length === 0;
 			b.addEventListener('click', () => void this.plugin.exportView(this, kind));
 		}
 	}
@@ -196,14 +203,14 @@ export class FlattenView extends BasesView implements HoverParent {
 			const priority = rules.findIndex((r) => normName(r.column) === normName(name));
 			const active = rules[priority]?.dir;
 			const hint = 'Click to sort this column. Shift-click to add or change a sort rule.';
-			const th = tr.createEl('th', { attr: { 'aria-sort': priority === 0 ? (active === 'asc' ? 'ascending' : 'descending') : active ? 'other' : 'none', title: hint } });
+			const th = tr.createEl('th', { attr: { scope: 'col', 'aria-sort': priority === 0 ? (active === 'asc' ? 'ascending' : 'descending') : active ? 'other' : 'none', title: hint } });
 			const button = th.createEl('button', {
 				cls: 'flatten-table-sort-button',
 				attr: { type: 'button', 'aria-label': `${name}${active ? `, sort ${priority + 1}, ${active === 'asc' ? 'ascending' : 'descending'}` : ''}. ${hint}` },
 			});
 			button.createSpan({ text: name });
 			if (active) {
-				setIcon(button.createSpan({ cls: 'flatten-table-sort' }), active === 'asc' ? 'arrow-up' : 'arrow-down');
+				setIcon(button.createSpan({ cls: 'flatten-table-sort', attr: { 'aria-hidden': 'true' } }), active === 'asc' ? 'arrow-up' : 'arrow-down');
 				if (rules.length > 1) button.createSpan({ cls: 'flatten-table-sort-priority', text: String(priority + 1), attr: { 'aria-hidden': 'true' } });
 			}
 			th.addEventListener('click', (event) => {
@@ -240,7 +247,7 @@ export class FlattenView extends BasesView implements HoverParent {
 			case 'link':
 				// A script URL from a property must not become a link, so it shows as plain text.
 				if (/^\s*(?:javascript|data|vbscript):/i.test(t.href)) td.appendText(t.text);
-				else if (/^[a-z][a-z0-9+.-]*:/i.test(t.href)) td.createEl('a', { cls: 'external-link', text: t.text, href: t.href, attr: { target: '_blank', rel: 'noopener' } });
+				else if (/^[a-z][a-z0-9+.-]*:/i.test(t.href)) td.createEl('a', { cls: 'external-link', text: t.text, href: t.href, attr: { target: '_blank', rel: 'noopener noreferrer' } });
 				else this.link(td, safeDecode(t.href), t.text, sourcePath);
 				return;
 			case 'tag':
