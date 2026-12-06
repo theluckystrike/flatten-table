@@ -41,6 +41,19 @@ export default class FlattenTablePlugin extends Plugin {
 		if (!ok) console.warn('Flatten Table: Bases is turned off in this vault, so the view is not available.');
 		this.addExportCommand('export-markdown', 'Export the flat table as a Markdown note', 'markdown');
 		this.addExportCommand('export-csv', 'Export the flat table as a CSV file', 'csv');
+		this.addCommand({
+			id: 'clear-sort',
+			name: 'Clear sort rules on the active flat table',
+			checkCallback: (checking) => {
+				const view = this.targetView();
+				if (!view || !view.hasActiveSort()) return false;
+				if (!checking) {
+					view.clearSort();
+					new Notice('Cleared sort rules.');
+				}
+				return true;
+			},
+		});
 		this.app.workspace.onLayoutReady(() => {
 			void this.reopenStaleBases();
 			void pro.refresh();

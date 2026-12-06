@@ -132,3 +132,111 @@ describe('timeStamp', () => {
 		expect(Array.from(container.querySelectorAll<HTMLButtonElement>('.flatten-table-export')).every((b) => !b.disabled)).toBe(true);
 	});
 });
+
+describe('clear sort', () => {
+	it('omits the Clear sort button when no sort rules are active and shows it with count when active', async () => {
+		const { FlattenView } = await import('../src/view');
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new FlattenTablePlugin(app as never, manifest as never);
+		const container = document.createElement('div');
+		const view = new FlattenView({ app } as never, container, plugin);
+		let savedSort: unknown = [];
+		(view as unknown as { config: { get(k: string): unknown; set(k: string, v: unknown): void } }).config = {
+			get: (k: string) => (k === 'flattenSort' ? savedSort : undefined),
+			set: (k: string, v: unknown) => {
+				if (k === 'flattenSort') savedSort = v;
+			},
+		};
+		const scheduleSpy = vi.spyOn(view, 'schedule').mockImplementation(() => {});
+		const draw = (view as unknown as { draw(r: unknown, opts: unknown): void }).draw.bind(view);
+
+		draw(
+			{ rows: [{ source: 'a.md', index: 1, cells: ['Lead'] }], columns: ['role'], sources: 1, skippedSources: 0 },
+			{ property: 'roles', columns: [], keepEmpty: false, showSource: true, showIndex: false, sort: [], groupBy: '', filter: null, maxSources: 50 },
+		);
+		expect(container.querySelector('.flatten-table-clear-sort')).toBeNull();
+		expect(view.hasActiveSort()).toBe(false);
+		expect(view.clearSort()).toBe(false);
+
+		savedSort = [
+			{ column: 'role', dir: 'asc' },
+			{ column: 'Source', dir: 'desc' },
+		];
+		draw(
+			{ rows: [{ source: 'a.md', index: 1, cells: ['Lead'] }], columns: ['role'], sources: 1, skippedSources: 0 },
+			{ property: 'roles', columns: [], keepEmpty: false, showSource: true, showIndex: false, sort: savedSort, groupBy: '', filter: null, maxSources: 50 },
+		);
+		const clearBtn = container.querySelector<HTMLButtonElement>('.flatten-table-clear-sort');
+		expect(clearBtn).not.toBeNull();
+		expect(clearBtn?.textContent).toBe('Clear sort (2)');
+		expect(clearBtn?.getAttribute('type')).toBe('button');
+		expect(clearBtn?.getAttribute('aria-label')).toBe('Clear 2 sort rules for roles');
+		expect(view.hasActiveSort()).toBe(true);
+
+		clearBtn?.click();
+		expect(savedSort).toEqual([]);
+		expect(view.hasActiveSort()).toBe(false);
+		expect(scheduleSpy).toHaveBeenCalledWith(0);
+	});
+
+	it('clears a single sort rule with singular label', async () => {
+		const { FlattenView } = await import('../src/view');
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new FlattenTablePlugin(app as never, manifest as never);
+		const container = document.createElement('div');
+		const view = new FlattenView({ app } as never, container, plugin);
+		let savedSort: unknown = [{ column: 'role', dir: 'asc' }];
+		(view as unknown as { config: { get(k: string): unknown; set(k: string, v: unknown): void } }).config = {
+			get: (k: string) => (k === 'flattenSort' ? savedSort : undefined),
+			set: (k: string, v: unknown) => {
+				if (k === 'flattenSort') savedSort = v;
+			},
+		};
+		vi.spyOn(view, 'schedule').mockImplementation(() => {});
+		const draw = (view as unknown as { draw(r: unknown, opts: unknown): void }).draw.bind(view);
+
+		draw(
+			{ rows: [{ source: 'a.md', index: 1, cells: ['Lead'] }], columns: ['role'], sources: 1, skippedSources: 0 },
+			{ property: 'roles', columns: [], keepEmpty: false, showSource: true, showIndex: false, sort: savedSort, groupBy: '', filter: null, maxSources: 50 },
+		);
+		const clearBtn = container.querySelector<HTMLButtonElement>('.flatten-table-clear-sort');
+		expect(clearBtn?.textContent).toBe('Clear sort');
+		expect(clearBtn?.getAttribute('aria-label')).toBe('Clear sort rule for roles');
+		expect(view.clearSort()).toBe(true);
+		expect(savedSort).toEqual([]);
+	});
+
+	it('registers clear-sort command that activates only when targetView has active sort rules', async () => {
+		const { FlattenView } = await import('../src/view');
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new FlattenTablePlugin(app as never, manifest as never);
+		const commands: Array<{ id: string; checkCallback?: (checking: boolean) => boolean }> = [];
+		vi.spyOn(plugin, 'addCommand').mockImplementation((cmd) => {
+			commands.push(cmd as { id: string; checkCallback?: (checking: boolean) => boolean });
+			return cmd;
+		});
+		await plugin.onload();
+		const clearCmd = commands.find((c) => c.id === 'clear-sort');
+		expect(clearCmd).toBeDefined();
+		expect(clearCmd?.checkCallback?.(true)).toBe(false);
+
+		const container = document.createElement('div');
+		const view = new FlattenView({ app } as never, container, plugin);
+		let savedSort: unknown = [{ column: 'role', dir: 'asc' }];
+		(view as unknown as { config: { get(k: string): unknown; set(k: string, v: unknown): void } }).config = {
+			get: (k: string) => (k === 'flattenSort' ? savedSort : undefined),
+			set: (k: string, v: unknown) => {
+				if (k === 'flattenSort') savedSort = v;
+			},
+		};
+		vi.spyOn(view, 'schedule').mockImplementation(() => {});
+		view.last = { valueColumn: 'role', columns: ['role'], rows: [], sources: 0, skippedSources: 0, emptyNotes: 0, groups: null };
+		plugin.views.add(view);
+
+		expect(clearCmd?.checkCallback?.(true)).toBe(true);
+		expect(clearCmd?.checkCallback?.(false)).toBe(true);
+		expect(savedSort).toEqual([]);
+		expect(clearCmd?.checkCallback?.(true)).toBe(false);
+		plugin.onunload();
+	});
+});

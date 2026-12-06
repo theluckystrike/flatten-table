@@ -46,7 +46,7 @@ A list of plain values, such as a list of authors, gives one column with the nam
 
 Click a column header to sort the rows. Click again to sort the other way, and a third time to go back to the order of the base. Numbers sort as numbers, dates in the form YYYY-MM-DD sort in date order, and empty cells stay at the end. The sort is saved with the view. Old views with one sort column still work.
 
-To sort by several columns, click the first header, then hold Shift and click another header. For example, sort by `owner` first, then `due` within each owner. With two or more rules, each sorted header shows its priority number. Shift-click an active header to reverse its order, then Shift-click again to remove that rule. A click without Shift clears the other sort rules. Rows with equal values keep their base order. On a phone without a keyboard, you can sort by one column only.
+To sort by several columns, click the first header, then hold Shift and click another header. For example, sort by `owner` first, then `due` within each owner. With two or more rules, each sorted header shows its priority number. Shift-click an active header to reverse its order, then Shift-click again to remove that rule. A click without Shift clears the other sort rules. When one or more sort rules are active, you can reset them at once with the Clear sort button in the toolbar or the command "Clear sort rules on the active flat table". Rows with equal values keep their base order. On a phone without a keyboard, you can sort by one column only.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/flatten-table/HEAD/docs/multi-sort.png" alt="Milestones sorted by owner first and due date second, with priority numbers on the headers" width="720">
 

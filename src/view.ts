@@ -177,6 +177,17 @@ export class FlattenView extends BasesView implements HoverParent {
 				text: `The free version flattens the first ${FREE_MAX_SOURCES} notes with items. ${r.skippedSources} more ${r.skippedSources === 1 ? 'note is' : 'notes are'} left out.`,
 			});
 		}
+		const sortCount = readSort(opts.sort).length;
+		if (sortCount > 0) {
+			const clearBtn = bar.createEl('button', {
+				cls: 'flatten-table-clear-sort',
+				text: sortCount > 1 ? `Clear sort (${sortCount})` : 'Clear sort',
+				attr: { type: 'button', 'aria-label': `Clear ${sortCount === 1 ? 'sort rule' : `${sortCount} sort rules`} for ${opts.property}` },
+			});
+			clearBtn.addEventListener('click', () => {
+				this.clearSort();
+			});
+		}
 		if (!isPro()) {
 			this.drawProHint(bar);
 			return;
@@ -287,6 +298,19 @@ export class FlattenView extends BasesView implements HoverParent {
 		a.addEventListener('mouseover', (event) => {
 			this.app.workspace.trigger('hover-link', { event, source: VIEW_ID, hoverParent: this, targetEl: a, linktext: target, sourcePath });
 		});
+	}
+
+	/** True when this view has one or more active sort rules. */
+	hasActiveSort(): boolean {
+		return readSort(this.config.get(SORT_KEY)).length > 0;
+	}
+
+	/** Clears all saved sort rules on this view and redraws. Returns true if any rule was cleared. */
+	clearSort(): boolean {
+		if (!this.hasActiveSort()) return false;
+		this.config.set(SORT_KEY, []);
+		this.schedule(0);
+		return true;
 	}
 
 	/** Is this view in the active tab? */

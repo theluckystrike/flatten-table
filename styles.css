@@ -25,7 +25,8 @@
 	cursor: pointer;
 }
 
-.flatten-table-export {
+.flatten-table-export,
+.flatten-table-clear-sort {
 	font-size: var(--font-ui-smaller);
 }
 
