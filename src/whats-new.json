@@ -1,9 +1,9 @@
 {
 	"id": "flatten-table",
 	"name": "Flatten Table",
-	"version": "1.2.12",
+	"version": "1.2.13",
 	"changes": [
-		"The row summary bar now announces live count updates for screen readers, table headers declare column scope, and export buttons stay disabled when a view has zero rows."
+		"The table scroll container now exposes a focusable region for keyboard scrolling, empty state messages announce live status updates, and the Pro option hint supports Enter and Space activation."
 	],
 	"tip": "Hold Shift and click column headers to sort by several columns at once.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Flatten Table is one of over 100 small plugins that I make. Thank you for trusting it with your tables.",

@@ -63,11 +63,34 @@ describe('Pro view options for a free user', () => {
 		expect(proNotice).toHaveBeenCalledTimes(1);
 	});
 
-	it('shows the notice again when the user clicks the hint', () => {
+	it('shows the notice again when the user clicks or activates the hint with keyboard', () => {
 		const { el, draw } = makeView({ filterColumn: 'owner' });
 		draw();
-		(el.querySelector('.flatten-table-pro-hint') as HTMLElement).click();
-		expect(proNotice).toHaveBeenCalledTimes(2);
+		const hintEl = el.querySelector('.flatten-table-pro-hint') as HTMLElement;
+		expect(hintEl.getAttribute('role')).toBe('button');
+		expect(hintEl.getAttribute('tabindex')).toBe('0');
+		hintEl.click();
+		hintEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+		hintEl.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+		expect(proNotice).toHaveBeenCalledTimes(4);
+	});
+
+	it('renders an accessible keyboard-focusable scroll region for the flattened table', () => {
+		const { el, draw } = makeView({});
+		draw();
+		const scroll = el.querySelector('.flatten-table-scroll');
+		expect(scroll?.getAttribute('role')).toBe('region');
+		expect(scroll?.getAttribute('aria-label')).toBe('Flattened table for tasks');
+		expect(scroll?.getAttribute('tabindex')).toBe('0');
+	});
+
+	it('announces empty-state messages with a polite live status role', () => {
+		const { view, el } = makeView({});
+		const opts = { ...view.options(), property: 'missing' };
+		(view as never as { draw: (r: unknown, o: unknown) => void }).draw(flatten(notes, opts), opts);
+		const empty = el.querySelector('.flatten-table-empty');
+		expect(empty?.getAttribute('role')).toBe('status');
+		expect(empty?.getAttribute('aria-live')).toBe('polite');
 	});
 
 	it('gives no hint and no notice when no Pro option is set', () => {

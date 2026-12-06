@@ -64,6 +64,7 @@ export class FlattenView extends BasesView implements HoverParent {
 		this.plugin.views.delete(this);
 		if (this.timer !== null) window.clearTimeout(this.timer);
 		this.timer = null;
+		this.hoverPopover = null;
 		this.paths.clear();
 		this.proHintLead = null;
 	}
@@ -110,7 +111,8 @@ export class FlattenView extends BasesView implements HoverParent {
 		if (!(this.data as BasesView['data'] | undefined)) return;
 		const t0 = performance.now();
 		const opts = this.options();
-		const files = this.data.data.map((e) => e.file).filter((f): f is TFile => f instanceof TFile && f.extension === 'md');
+		const entries = Array.isArray(this.data.data) ? this.data.data : [];
+		const files = entries.map((e) => e.file).filter((f): f is TFile => f instanceof TFile && f.extension === 'md');
 		this.paths = new Set(files.map((f) => f.path));
 		if (!opts.property) {
 			this.last = null;
@@ -127,7 +129,7 @@ export class FlattenView extends BasesView implements HoverParent {
 
 	private drawMessage(text: string): void {
 		this.containerEl.empty();
-		this.containerEl.createDiv({ cls: 'flatten-table-empty', text });
+		this.containerEl.createDiv({ cls: 'flatten-table-empty', text, attr: { role: 'status', 'aria-live': 'polite' } });
 	}
 
 	private draw(r: Flat, opts: ViewOptions): void {
@@ -135,10 +137,17 @@ export class FlattenView extends BasesView implements HoverParent {
 		el.empty();
 		this.drawBar(el, r, opts);
 		if (r.rows.length === 0) {
-			el.createDiv({ cls: 'flatten-table-empty', text: `No rows. No note in this base has items in the property "${opts.property}".` });
+			el.createDiv({
+				cls: 'flatten-table-empty',
+				text: `No rows. No note in this base has items in the property "${opts.property}".`,
+				attr: { role: 'status', 'aria-live': 'polite' },
+			});
 			return;
 		}
-		const wrap = el.createDiv({ cls: 'flatten-table-scroll' });
+		const wrap = el.createDiv({
+			cls: 'flatten-table-scroll',
+			attr: { role: 'region', 'aria-label': `Flattened table for ${opts.property}`, tabindex: '0' },
+		});
 		const table = wrap.createEl('table', { cls: 'flatten-table-table' });
 		const lead = [...(opts.showSource ? [SOURCE_COLUMN] : []), ...(opts.showIndex ? [INDEX_COLUMN] : [])];
 		this.drawHead(table, [...lead, ...r.columns], opts);
@@ -189,8 +198,18 @@ export class FlattenView extends BasesView implements HoverParent {
 		const names = setProOptions((k) => this.config.get(k));
 		if (names.length === 0) return;
 		const lead = ignoredProLead(names);
-		const hint = bar.createSpan({ cls: 'flatten-table-limit flatten-table-pro-hint', text: proText(lead), attr: { title: 'Show how to get pro' } });
+		const hint = bar.createSpan({
+			cls: 'flatten-table-limit flatten-table-pro-hint',
+			text: proText(lead),
+			attr: { role: 'button', tabindex: '0', title: 'Show how to get pro' },
+		});
 		hint.addEventListener('click', () => proNotice(lead));
+		hint.addEventListener('keydown', (event) => {
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				proNotice(lead);
+			}
+		});
 		if (this.proHintLead === lead) return;
 		this.proHintLead = lead;
 		proNotice(lead);
