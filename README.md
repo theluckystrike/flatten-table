@@ -6,9 +6,10 @@ Flatten Table is a view for Bases. The base selects notes; Flatten Table draws r
 
 <img src="https://raw.githubusercontent.com/theluckystrike/flatten-table/HEAD/docs/flatten-table.gif" alt="A core table with one row per project note, then the same base flattened to one row per milestone, sorted by hours and grouped by owner" width="720">
 
-## Quick start
+## 30-second quickstart
 
-Write a list of objects in the properties of your notes. The Properties panel of Obsidian cannot edit such a list, so use the source mode.
+1. Open Obsidian Settings, turn on the core Bases plugin, and install and enable Flatten Table under Community plugins.
+2. Add a YAML list of objects to a note in source mode.
 
 ```yaml
 ---
@@ -24,7 +25,8 @@ milestones:
 ---
 ```
 
-Create a base, or open one. Select the view menu in the base toolbar and add a view of the type "Flatten table". Open the view options. In "List property", pick `milestones`. Flatten Table gives each item its own row.
+3. Open or create a base, click the view menu in the base toolbar, and add a "Flatten table" view.
+4. Open view options and pick `milestones` under "List property" to render one row per list item.
 
 ## Features
 
@@ -110,7 +112,7 @@ The free version flattens the lists of up to 50 notes that have items. When more
 
 Pro removes this limit and adds row filters, groups and export. Follow these steps to turn on Pro.
 
-1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=flatten-table) ($29 once) or choose the [$9 a month tier](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=flatten-table).
+1. Sponsor [theluckystrike on GitHub Sponsors](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565) for $29 lifetime (all 300+ NoteMods plugins), or pick [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564).
 2. In Obsidian, open the settings of Flatten Table and select "Sign in with GitHub".
 3. The plugin copies a code and opens github.com/login/device. Paste the code there and approve.
 
@@ -144,14 +146,21 @@ No. It only reads the properties of your notes. Export creates a new file and do
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565) (next tier $49, then $79), or [$9 a month](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring).
+One sponsorship activates Pro in this plugin and across all 300+ NoteMods plugins.
+
+- [$29 lifetime (all 300+ NoteMods plugins)](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565)
+- [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564)
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once (next tier $49, then $79) or $9 a month | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 lifetime or $9/mo monthly | All Pro features in this plugin and all 300+ NoteMods plugins |
 
 Explore the [NoteMods starter vault](https://notemods.com/starter-vault/), browse [free NoteMods tools](https://notemods.com/tools/), or use the [quick install guide](https://notemods.com/install-now/) to get started.
+
+## Custom team builds
+
+Need a tailored workflow for your vault or organization? Visit [NoteMods Custom Builds](https://notemods.com/custom/) to sponsor development directly through GitHub Sponsors developer tiers, including a $199 feature addition, a $999 custom plugin build, or a $9,999 team suite.
 
 ## Payment, account and network
 
@@ -175,21 +184,16 @@ Report bugs and ask for features in the GitHub issues of this repository. Add yo
 
 Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Chat](https://t.me/+k2MM-BIc7SQ5OWM0) on Telegram. It has a topic for these plugins. You can also open an issue here.
 
-## Thirty-second quickstart
-
-1. Open Obsidian Settings, select Community plugins, and enable Flatten Table.
-2. Open the Flatten Table settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
-
 ## Free and Pro comparison
 
-| Feature | Free | NoteMods Pro ($29 once or $9 monthly) |
+| Feature | Free | NoteMods Pro ($29 lifetime or $9/mo monthly) |
 | --- | --- | --- |
 | Core plugin workflow | Included | Included |
-| Saved presets and Pro options | Limited | Included across all 278+ NoteMods plugins |
+| Saved presets and Pro options | Limited | Included across all 300+ NoteMods plugins |
 | Activation method | None needed | Instant GitHub sign-in with no license keys |
 | Obsidian Starter Vaults | [35 free Starter Vaults](https://notemods.com/starter-vault/) | [35 free Starter Vaults](https://notemods.com/starter-vault/) |
 
-- [Get lifetime Pro ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565)
+- [$29 lifetime (all 300+ NoteMods plugins)](https://github.com/sponsors/theluckystrike?frequency=one-time&sponsor=theluckystrike&tier_id=690565)
+- [$9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike?frequency=recurring&sponsor=theluckystrike&tier_id=690564)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
